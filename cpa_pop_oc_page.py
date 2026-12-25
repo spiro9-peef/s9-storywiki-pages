@@ -265,11 +265,12 @@ def get_pages():
 
     page_set = []
     for file_path in base_dir.glob("**/*.md"):
-        iid = read_frontmatter_value(file_path, "ID")
-        if iid is not None:
-            page_set.append(int(iid))
-        else:
-            sys.exit(f"IID was {iid} for some reason. Sad! Here is the problem file: {file_path}")
+        if "index" not in file_path.name:
+            iid = read_frontmatter_value(file_path, "ID")
+            if iid is not None:
+                page_set.append(int(iid))
+            else:
+                sys.exit(f"IID was {iid} for some reason. Sad! Here is the problem file: {file_path}")
 
     return page_set
 
