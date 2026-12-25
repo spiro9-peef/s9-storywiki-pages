@@ -41,7 +41,7 @@ Base Fur/Skin Color or Pattern: Beige & mauve
 Country/Place of Birth/Primary Heritage: United States  
   
 Disabilities & Conditions  
-[CVCS](/celesta-public-archive/science/medical/cvcs.md) Type Normal-High, Bottom-Heavy    
+[CVCS](/celesta-public-archive/science/medical/cvcs.md) Type C2, Bottom-Heavy    
   
 Additional Notes  
 Eyes always slitted
