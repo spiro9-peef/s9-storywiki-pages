@@ -1,4 +1,6 @@
 // Gemini vibecoded
+const PLACEHOLDER_PORTRAIT = "https://raw.githubusercontent.com/spiro9-peef/s9-storywiki-assets/refs/heads/main/cpa/oc/portraits/placeholder.png"
+
 async function populateRandomOcButton(container) {
   try {
     // 1. Fetch the auto-generated sitemap
@@ -16,7 +18,6 @@ async function populateRandomOcButton(container) {
     const ocUrls = urls.filter(
       (url) =>
         url.includes("/oc-") &&
-        !url.includes("oc-0208-unknown") &&
         url !== currentUrl
     );
 
@@ -28,22 +29,26 @@ async function populateRandomOcButton(container) {
     const pageHtml = await pageRes.text();
     const pageDoc = parser.parseFromString(pageHtml, "text/html");
 
-    // 4. Pull "#196 - Aeisha Penelope Riley" from the H1
+    // 4. Pull character name from the header
     const h1 = pageDoc.querySelector(".md-content h1");
     const charTitle = h1
       ? h1.textContent.replace(/¶$/, "").trim()
       : "Random Character";
 
     // 5. Pull the first image (Character Portrait) from the page
-    const img = pageDoc.querySelector(".md-content img");
-    const imgSrc = img ? img.getAttribute("src") : "";
+    const portraitImg =
+      pageDoc.querySelector('.md-content img[alt="Character Portrait"]') ||
+      pageDoc.querySelector(".md-content img");
+    const imgSrc = portraitImg
+      ? portraitImg.getAttribute("src")
+      : PLACEHOLDER_PORTRAIT;
 
     // 6. Render as a single pressable HTML button link
     container.innerHTML = `
       <a href="${targetUrl}" class="oc-insert-btn">
         ${imgSrc ? `<img src="${imgSrc}" alt="${charTitle}" class="oc-insert-btn__portrait" />` : ""}
         <span class="oc-insert-btn__text">
-          <span class="oc-insert-btn__badge">Random Archive Entry</span>
+          <span class="oc-insert-btn__badge">Randomly Selected Character</span>
           <span class="oc-insert-btn__title">${charTitle}</span>
         </span>
       </a>
