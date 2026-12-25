@@ -1,5 +1,21 @@
 // Gemini vibecoded
-const PLACEHOLDER_PORTRAIT = "https://raw.githubusercontent.com/spiro9-peef/s9-storywiki-assets/refs/heads/main/cpa/oc/portraits/placeholder.png";
+const PLACEHOLDER_PORTRAIT = 
+"https://raw.githubusercontent.com/spiro9-peef/s9-storywiki-assets/refs/heads/main/cpa/oc/portraits/placeholder.png";
+
+// Pre-verifies whether an image URL actually exists before rendering it
+function resolvePortraitUrl(candidateUrl) {
+  return new Promise((resolve) => {
+    if (!candidateUrl || candidateUrl.trim() === "") {
+      resolve(PLACEHOLDER_PORTRAIT);
+      return;
+    }
+
+    const tester = new Image();
+    tester.onload = () => resolve(candidateUrl);
+    tester.onerror = () => resolve(PLACEHOLDER_PORTRAIT);
+    tester.src = candidateUrl;
+  });
+}
 
 async function populateRandomOcButton(container) {
   try {
@@ -35,18 +51,19 @@ async function populateRandomOcButton(container) {
       ? h1.textContent.replace(/¶$/, "").trim()
       : "Random Character";
 
-    // 5. Pull the first image (Character Portrait) from the page
+    // 5. Extract the candidate portrait URL from the page, then pre-verify it
     const portraitImg =
       pageDoc.querySelector('.md-content img[alt="Character Portrait"]') ||
       pageDoc.querySelector(".md-content img");
-    const imgSrc = portraitImg
-      ? portraitImg.getAttribute("src")
-      : PLACEHOLDER_PORTRAIT;
+    const candidateSrc = portraitImg ? portraitImg.getAttribute("src") : "";
+
+    // Wait for the browser to confirm the image actually exists (or fall back to placeholder.png)
+    const verifiedImgSrc = await resolvePortraitUrl(candidateSrc);
 
     // 6. Render as a single pressable HTML button link
     container.innerHTML = `
       <a href="${targetUrl}" class="oc-insert-btn">
-        ${imgSrc ? `<img src="${imgSrc}" alt="${charTitle}" class="oc-insert-btn__portrait" />` : ""}
+        <img src="${verifiedImgSrc}" alt="${charTitle}" class="oc-insert-btn__portrait" />
         <span class="oc-insert-btn__text">
           <span class="oc-insert-btn__badge">Character Dossier</span>
           <span class="oc-insert-btn__title">${charTitle}</span>
