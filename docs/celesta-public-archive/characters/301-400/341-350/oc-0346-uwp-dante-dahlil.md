@@ -4,7 +4,7 @@ sidebar: 346 - Dante Dahlil
 nicknames: N/A
 online_aliases: N/A
 universe: rotc
-dob: 1999-01-01
+dob: 2001-03-10
 height: 5'10"
 sex: M
 maiden_name: N/A
