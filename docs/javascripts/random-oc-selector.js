@@ -1,5 +1,5 @@
 // Gemini vibecoded
-const PLACEHOLDER_PORTRAIT = "https://raw.githubusercontent.com/spiro9-peef/s9-storywiki-assets/refs/heads/main/cpa/oc/portraits/placeholder.png"
+const PLACEHOLDER_PORTRAIT = "https://raw.githubusercontent.com/spiro9-peef/s9-storywiki-assets/refs/heads/main/cpa/oc/portraits/placeholder.png";
 
 async function populateRandomOcButton(container) {
   try {
@@ -48,7 +48,7 @@ async function populateRandomOcButton(container) {
       <a href="${targetUrl}" class="oc-insert-btn">
         ${imgSrc ? `<img src="${imgSrc}" alt="${charTitle}" class="oc-insert-btn__portrait" />` : ""}
         <span class="oc-insert-btn__text">
-          <span class="oc-insert-btn__badge">Randomly Selected Character</span>
+          <span class="oc-insert-btn__badge">Character Dossier</span>
           <span class="oc-insert-btn__title">${charTitle}</span>
         </span>
       </a>
