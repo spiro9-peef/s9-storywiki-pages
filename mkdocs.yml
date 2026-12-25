@@ -40,7 +40,9 @@ validation:
 
 extra_css:
   - stylesheets/sitestyles.css
+  - css-elements/random-oc-button.css
 
-# DEPRECATED
-# extra_javascript:
+DEPRECATED
+extra_javascript:
 #  - javascripts/theme-engine.js
+   - javascripts/random-oc-selector.js
