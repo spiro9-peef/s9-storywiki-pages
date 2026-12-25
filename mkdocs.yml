@@ -42,7 +42,7 @@ extra_css:
   - stylesheets/sitestyles.css
   - css-elements/random-oc-button.css
 
-DEPRECATED
+# DEPRECATED
 extra_javascript:
 #  - javascripts/theme-engine.js
    - javascripts/random-oc-selector.js
