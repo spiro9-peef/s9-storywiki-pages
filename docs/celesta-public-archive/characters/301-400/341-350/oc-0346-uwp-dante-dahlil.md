@@ -15,10 +15,10 @@ ID: 346
 ---
 # #{ ID } - { title }
 <div align="right" style="float: right; width: 300px; margin-left: 20px; margin-bottom: 15px;">
-  <img src="https://raw.githubusercontent.com/spiro9-peef/s9-storywiki-assets/cpa/oc/portraits/346.png" 
+  <img src="https://raw.githubusercontent.com/spiro9-peef/s9-storywiki-assets/refs/heads/main/cpa/oc/portraits/346.png" 
        alt="Character Portrait" 
        style="width: 100%; border-radius: 4px;" 
-       onerror="this.src='https://raw.githubusercontent.com/spiro9-peef/s9-storywiki-assets/cpa/oc/portraits/placeholder.png'" />
+       onerror="this.src='https://raw.githubusercontent.com/spiro9-peef/s9-storywiki-assets/refs/heads/main/cpa/oc/portraits/placeholder.png'" />
   <div style="text-align: center; font-size: 0.85em; opacity: 0.8; margin-top: 5px;">Portrait</div>
 </div>
 
@@ -32,7 +32,7 @@ Biological Age: { age }
 Chronological Age: { chronological_age } (b. { dob })  
 Base Height: { height }  
 Base Species: [{ species.name }]({ species.url })   
-{% if current_species.name is defined and current_species.url is defined and current_species.name != "N/A" and current_species.url != "N/A" %}Current Species: [{ current_species.name }]({ current_species.url })<br>{% endif -%}
+{% if current_species is defined and current_species.name is defined and current_species.url is defined and current_species.name != "N/A" and current_species.url != "N/A" %}Current Species: [{ current_species.name }]({ current_species.url })<br>{% endif -%}
 Sex: { sex }  
 Base Hair Color: Brown  
 Base Eye Color: Brown  

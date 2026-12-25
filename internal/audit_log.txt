@@ -3,4 +3,4 @@ oc-0342-uwp-lucy-skye.md: 1
 oc-0343-uwp-anima-derosa.md: 1 
 oc-0344-uwp-virgil-librarius.md: 1 
 oc-0345-uwp-elsine-valeriana.md: 1 
-oc-0346-uwp-dante-x.md: 1 
+oc-0346-uwp-dante-dahlil.md: 1 
